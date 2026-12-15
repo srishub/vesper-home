@@ -63,6 +63,8 @@ final class U {
     static final String P_GREET = "greet";
     static final String P_APPS_FIRST = "apps_first";
     static final String P_CINEMA_DOCK = "cinema_dock";
+    /** Cinema Dock icon art size in design units: 32 small, 38 medium (the original), 47 large, 56 extra large. */
+    static final String P_DOCK_ICON_SIZE = "dock_icon_size";
     static final String P_BRIGHT_SVC = "bright_svc";
     static final String P_AMBIENT_ART = "ambient_art";
     static final String P_AMBIENT_CLOCK = "ambient_clock";

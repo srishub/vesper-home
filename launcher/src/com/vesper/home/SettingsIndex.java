@@ -117,6 +117,10 @@ final class SettingsIndex {
     // ---- Layout & weather
     static final Def DOCK = def("layout.dock", "layout", "Cinema Dock layout",
             "Floating glass dock; press Down for Continue watching and services", "classic layout style home");
+    static final Def DOCK_SIZE = add(new Def("layout.dock_size", "layout", "Dock icon size", "Dock icon size",
+            "How big the Cinema Dock icons are on Home: Small, Medium, Large or Extra large",
+            "dock icon size bigger larger smaller tiles accessibility far",
+            "layout.dock", "Turn on Cinema Dock layout first", null));
     static final Def APPS_FIRST = add(new Def("layout.apps_first", "layout", "Apps row first", "Apps row first",
             "In Classic layout, put apps above streaming services", "order classic services rows",
             "layout.dock", "Turn off Cinema Dock layout first", null));

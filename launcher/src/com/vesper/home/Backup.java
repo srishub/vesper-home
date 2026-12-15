@@ -107,7 +107,7 @@ final class Backup {
                 case "home_in_front": case "intro_on": case "live_home": case "profile_wake": case "quiet_netflix":
                 case "spot_mix_fy": case "temp_f": case "v41_artframe": case "v4_ambient_off":
                 case "weather": case "wl_fy": case "wx_day": case "wx_manual": return "b";
-                case "addons_rev": case "ambient_min": case "atmosphere": case "edge":
+                case "addons_rev": case "ambient_min": case "atmosphere": case "dock_icon_size": case "edge":
                 case "hero_secs": case "icon_rev": case "pl_count": case "pl_guide_n":
                 case "poster_labels": case "profile_rev": case "sleep_boots": case "sleep_mode":
                 case "spot_batch_min": case "spot_min_rating": case "spot_refresh_min": case "spot_type":

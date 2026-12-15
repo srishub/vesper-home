@@ -1126,6 +1126,8 @@ public class HomeActivity extends Activity implements SharedPreferences.OnShared
             fillWatchlist();
             if (wlRow != null) V.unclip(wlRow);
             loadForYou();
+        } else if (U.P_DOCK_ICON_SIZE.equals(key)) {
+            if (cinemaDock) fillDock(); // the dock keeps its own focus
         } else if (U.P_DOCK_ORDER.equals(key)) {
             if (cinemaDock) fillApps(); // the dock keeps its own focus
             else refillKeepingFocus(appsRow, this::fillApps);
@@ -2718,8 +2720,9 @@ public class HomeActivity extends Activity implements SharedPreferences.OnShared
 
         LinearLayout dockPill = U.row(this);
         dockPill.setGravity(Gravity.CENTER_VERTICAL);
-        dockPill.setPadding(V.dp(11), V.dp(7), V.dp(11), V.dp(7));
-        dockPill.setBackground(new Glass.Panel(dockPill, V.dp(20) / U.k, 0x0A0C121A, 34));
+        dockPill.setPadding(V.dp(11 * dockIconScale()), V.dp(7 * dockIconScale()),
+                V.dp(11 * dockIconScale()), V.dp(7 * dockIconScale()));
+        dockPill.setBackground(new Glass.Panel(dockPill, V.dp(20 * dockIconScale()) / U.k, 0x0A0C121A, 34));
         dockPill.setElevation(0f);
         dockPill.setClipChildren(false);
         dockPill.setClipToPadding(false);
@@ -2733,7 +2736,7 @@ public class HomeActivity extends Activity implements SharedPreferences.OnShared
 
         // Soft frosted ice-white top glow drawn over the dock's full rounded geometry (inset inside the hairline rim)
         // so the top-left and top-right curves match Glass.Panel's exact 20dp radius pixel-for-pixel.
-        final float dockR = V.dp(20);
+        final float dockR = V.dp(20 * dockIconScale());
         final float frostH = V.dpf(18);
         final float rimInset = Math.max(1f, U.f(0.95f));
         final android.graphics.drawable.Drawable snow = new android.graphics.drawable.Drawable() {
@@ -4566,7 +4569,7 @@ public class HomeActivity extends Activity implements SharedPreferences.OnShared
             if (a.pkg.equals(movingPkg)) { markMoving(item); movingFound = true; }
             item.setOnClickListener(v -> Apps.launch(this, a));
             item.setOnLongClickListener(v -> { appMenu(a); return true; });
-            dockRow.addView(item, lp(item.getLayoutParams().width, item.getLayoutParams().height, count == 1 ? 0 : 4, 0, 0, 0));
+            dockRow.addView(item, lp(item.getLayoutParams().width, item.getLayoutParams().height, count == 1 ? 0 : 4 * dockIconScale(), 0, 0, 0));
         }
         if (!movingFound) movingPkg = null;
         if (count > 0) {
@@ -4575,7 +4578,7 @@ public class HomeActivity extends Activity implements SharedPreferences.OnShared
             View div = new View(this);
             div.setBackground(V.shape(0x33FFFFFF, 0.5f, 0));
             div.setFocusable(false);
-            dockRow.addView(div, lp(Math.max(1, V.dp(1)), V.dp(22), 7, 0, 7, 0));
+            dockRow.addView(div, lp(Math.max(1, V.dp(1)), V.dp(22 * dockIconScale()), 7 * dockIconScale(), 0, 7 * dockIconScale(), 0));
         }
 
         liveFocusView = null;
@@ -4594,7 +4597,7 @@ public class HomeActivity extends Activity implements SharedPreferences.OnShared
             defAll.setBackground(V.shape(0x1DFFFFFF, 10, 0));
             Icon gridIcon = new Icon(this, Icon.GRID9);
             gridIcon.setColor(V.TEXT);
-            defAll.addView(gridIcon, U.flp(V.dp(18), V.dp(18), Gravity.CENTER));
+            defAll.addView(gridIcon, U.flp(V.dp(18 * dockIconScale()), V.dp(18 * dockIconScale()), Gravity.CENTER));
             allInner = defAll;
         }
         FrameLayout allItem = dockIconWrap(allInner, "All apps", this::restoreSpotlightIfNeeded);
@@ -4623,12 +4626,12 @@ public class HomeActivity extends Activity implements SharedPreferences.OnShared
             LinearLayout defLive = U.col(this);
             defLive.setGravity(Gravity.CENTER);
             defLive.setBackground(new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[] {0xA67A1420, 0x661A0A0E}));
-            TextView dot = V.caps(this, "\u25cf Live", 7.5f, 0xFFFF7A7A);
+            TextView dot = V.caps(this, "\u25cf Live", 7.5f * dockIconScale(), 0xFFFF7A7A);
             dot.setLetterSpacing(0.06f);
             dot.setGravity(Gravity.CENTER);
             dot.setSingleLine(true);
             defLive.addView(dot, new LinearLayout.LayoutParams(U.WRAP, U.WRAP));
-            TextView tvTxt = V.text(this, "TV", 13, 800, V.TEXT);
+            TextView tvTxt = V.text(this, "TV", 13 * dockIconScale(), 800, V.TEXT);
             tvTxt.setLetterSpacing(-0.02f);
             tvTxt.setGravity(Gravity.CENTER);
             tvTxt.setSingleLine(true);
@@ -4647,7 +4650,7 @@ public class HomeActivity extends Activity implements SharedPreferences.OnShared
         liveItem.setOnClickListener(v -> openLiveGuide());
         liveItem.setOnLongClickListener(v -> { liveTileMenu(); return true; });
         liveItem.setTag(DOCK_TAG + "live");
-        dockRow.addView(liveItem, lp(liveItem.getLayoutParams().width, liveItem.getLayoutParams().height, 0, 0, 4, 0));
+        dockRow.addView(liveItem, lp(liveItem.getLayoutParams().width, liveItem.getLayoutParams().height, 0, 0, 4 * dockIconScale(), 0));
     }
 
     /** Whether Live TV has a tile on Home (Settings › Live TV, or long-press Live TV › Hide from Home). */
@@ -4819,19 +4822,31 @@ public class HomeActivity extends Activity implements SharedPreferences.OnShared
     private void markMoving(FrameLayout item) {
         View ring = item.findViewWithTag(RING_TAG);
         if (ring == null) return;
-        GradientDrawable rg = V.shape(0, 13, 0);
+        GradientDrawable rg = V.shape(0, 13 * dockIconScale(), 0);
         rg.setStroke(V.dp(2), V.accent());
         ring.setBackground(rg);
         ring.setAlpha(1f);
     }
 
-    /** Concentric outer-ring translucent Liquid Glass icon for the Cinema Dock (38 dp art inside a 3 dp focus frame). */
+    /** Dock icon art size (Settings › Layout & weather › Dock icon size); anything else saved reads as Medium. */
+    private int dockIconArt() {
+        int v = prefs == null ? 38 : prefs.getInt(U.P_DOCK_ICON_SIZE, 38);
+        return v == 32 || v == 47 || v == 56 ? v : 38;
+    }
+
+    /** How much bigger or smaller than Medium (38) the dock icons are: gaps and inner glyphs follow it. */
+    private float dockIconScale() {
+        return dockIconArt() / 38f;
+    }
+
+    /** Concentric outer-ring translucent Liquid Glass icon for the Cinema Dock (38 dp art at Medium, inside a 3 dp focus frame). */
     private FrameLayout dockIconWrap(final View inner, final String label, final Runnable extraOnFocus) {
         return dockIconWrap(inner, label, extraOnFocus, null);
     }
 
     private FrameLayout dockIconWrap(final View inner, final String label, final Runnable extraOnFocus, final Runnable onBlur) {
-        final int sz = V.dp(38), pad = V.dp(3);
+        final float scale = dockIconScale();
+        final int sz = V.dp(dockIconArt()), pad = V.dp(3 * scale);
         final FrameLayout wrap = new FrameLayout(this);
         wrap.setId(View.generateViewId());
         wrap.setFocusable(true);
@@ -4841,7 +4856,7 @@ public class HomeActivity extends Activity implements SharedPreferences.OnShared
         wrap.setContentDescription(label);
         wrap.setLayoutParams(new LinearLayout.LayoutParams(sz + pad * 2, sz + pad * 2));
 
-        V.round(inner, 10);
+        V.round(inner, 10 * scale);
         inner.setAlpha(0.82f);
         wrap.addView(inner, new FrameLayout.LayoutParams(sz, sz, Gravity.CENTER));
 
@@ -4849,14 +4864,14 @@ public class HomeActivity extends Activity implements SharedPreferences.OnShared
         final View glassCap = new View(this);
         GradientDrawable gd = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
                 new int[] {0x26FFFFFF, 0x05FFFFFF, 0x00FFFFFF, 0x10FFFFFF});
-        gd.setCornerRadius(V.dpf(10));
+        gd.setCornerRadius(V.dpf(10 * scale));
         gd.setStroke(Math.max(1, V.dp(0.75f)), V.EDGE_LIGHT);
         glassCap.setBackground(gd);
         wrap.addView(glassCap, new FrameLayout.LayoutParams(sz, sz, Gravity.CENTER));
 
         final View ring = new View(this);
         ring.setTag(RING_TAG);
-        GradientDrawable rg = V.shape(0, 13, 0);
+        GradientDrawable rg = V.shape(0, 13 * scale, 0);
         rg.setStroke(V.dp(1.5f), V.FOCUS);
         ring.setBackground(rg);
         ring.setAlpha(0f);

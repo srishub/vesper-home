@@ -126,7 +126,7 @@ Each person gets their own Watchlist, For you picks, Continue watching, Live TV 
 <details>
 <summary><b>Layouts, themes and wallpapers</b></summary>
 
-- **Cinema Dock or Classic.** Turn off **Settings → Layout & weather → Cinema Dock layout** for Classic rows. You can put apps first, show titles and years on posters, or adjust the screen margins if your TV cuts off the edges.
+- **Cinema Dock or Classic.** Turn off **Settings → Layout & weather → Cinema Dock layout** for Classic rows. You can put apps first, show titles and years on posters, adjust the screen margins if your TV cuts off the edges, or make the dock icons bigger or smaller under **Layout & weather → Dock icon size**.
 - **Colour and motion.** Pick one of eight glass themes in **Look & theme**. Let **Layout & weather → Colours from artwork** tint the glass as you browse. **Reduced motion** in Look & theme stops the drifting background, zoom and gliding focus ring.
 - **Your pictures.** Upload up to 20 wallpapers from your phone. Each profile can choose **Look & theme → Backdrop → Your wallpapers**. The pictures are shared across the TV.
 - **Icons.** Select an **Icon pack** under **Apps & sources** or upload individual icons from your phone, even for Live TV, All apps and Settings.

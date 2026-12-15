@@ -1506,6 +1506,8 @@ public class SettingsActivity extends Activity {
     private void buildLayoutWeather() {
         section("LAYOUT");
         toggle(SettingsIndex.DOCK, U.P_CINEMA_DOCK, true);
+        final View dockSize = choice(SettingsIndex.DOCK_SIZE, U.P_DOCK_ICON_SIZE, 38,
+                new int[] {32, 38, 47, 56}, new String[] {"Small", "Medium", "Large", "Extra large"});
         final View appsFirst = toggle(SettingsIndex.APPS_FIRST, U.P_APPS_FIRST, true);
         choice(SettingsIndex.POSTER_LABELS, U.P_POSTER_LABELS, 1,
                 new int[] {0, 1, 2}, new String[] {"Off", "Focused", "Always"});
@@ -1526,6 +1528,7 @@ public class SettingsActivity extends Activity {
         final View weatherLoc = action(SettingsIndex.WEATHER_PLACE, () -> Weather.locationValue(prefs), this::chooseWeatherLocation);
         refreshers.add(() -> {
             appsFirst.setVisibility(prefs.getBoolean(U.P_CINEMA_DOCK, true) ? View.GONE : View.VISIBLE);
+            dockSize.setVisibility(prefs.getBoolean(U.P_CINEMA_DOCK, true) ? View.VISIBLE : View.GONE);
             boolean ambient = prefs.getInt(U.P_AMBIENT_MIN, 0) > 0;
             ambientArt.setVisibility(ambient ? View.VISIBLE : View.GONE);
             ambientClock.setVisibility(ambient ? View.VISIBLE : View.GONE);
